@@ -1,0 +1,42 @@
+{
+  "canonical_representation_bytes": 2886,
+  "canonical_serialization_seconds": 0.0002447919687256217,
+  "configured_input_sha256": "0b1be98c99122e6914958a8fc8eb57e1e88158b983e2aafc085db685b5f706c5",
+  "cpu_count": 15,
+  "created_utc": "2026-11-29T23:35:50.153032+00:00",
+  "data_origin": "synthetic development fixture",
+  "domain": {
+    "latitude": [
+      -4.0,
+      4.0
+    ],
+    "longitude": [
+      -4.0,
+      4.0
+    ],
+    "longitude_convention": "[-180, 180) display/computational longitudes; source longitude preserved by row map",
+    "periodic_longitude": false
+  },
+  "feature_region": null,
+  "input_path": "/Users/nikhilkudache/Documents/USC/Classes/aurora-sampling/data/synthetic/experiment_smoke_9x9.json",
+  "input_sha256": "0b1be98c99122e6914958a8fc8eb57e1e88158b983e2aafc085db685b5f706c5",
+  "load_seconds": 0.0003251250018365681,
+  "machine": "arm64",
+  "observation_time": "2026-01-01T00:00:00Z",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "plotting_performed": false,
+  "plotting_seconds": 0.0,
+  "processor": "arm",
+  "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "repetitions": 1,
+  "run_id": "synthetic_smoke_phase6a_final3",
+  "seed": null,
+  "selected_time": "2026-01-01T01:00:00Z",
+  "serialization_and_roundtrip_load_seconds": 0.011305205873213708,
+  "smoke_run": true,
+  "source_kind": "synthetic",
+  "source_url": null,
+  "units": null,
+  "variable_name": "Aurora",
+  "warmups": 0
+}

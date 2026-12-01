@@ -1,0 +1,62 @@
+{
+  "run_name": "noaa_ovation_supplemental_budget_312",
+  "input": {
+    "path": "data/raw/ovation_aurora_latest.json",
+    "sha256": "fdad06ad7b8c5de7c9ac3bd1364095a729838d95a9155073196f30457f9c32dd",
+    "source_kind": "noaa_snapshot",
+    "source_url": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json"
+  },
+  "selected_time": "2026-11-19T08:06:00Z",
+  "domain": {
+    "latitude": [
+      -90.0,
+      90.0
+    ],
+    "longitude": [
+      -180.0,
+      179.0
+    ],
+    "periodic_longitude": true,
+    "longitude_convention": "signed [-180, 180)"
+  },
+  "budget_protocol": {
+    "uniform_strides": [
+      [
+        15,
+        15
+      ]
+    ],
+    "max_depth": 8,
+    "candidate_note": "Supplemental targeted budget pair at B=312; not a rerun of the full experiment matrix."
+  },
+  "fixed_error_protocol": {
+    "targets": [
+      10.0
+    ],
+    "error_target_basis": "native numeric Aurora values; physical units remain undocumented",
+    "uniform_strides": [
+      [
+        15,
+        15
+      ]
+    ],
+    "adaptive_candidates": [
+      {
+        "tolerance": 5.0,
+        "max_depth": 8
+      }
+    ]
+  },
+  "feature_region": {
+    "name": "high_latitude_auroral_band_55_to_80",
+    "latitude_abs_min": 55.0,
+    "latitude_abs_max": 80.0,
+    "rationale": "Predeclared grid-point diagnostic band around the auroral oval; excludes the longitude-degenerate polar rows. Global metrics remain primary."
+  },
+  "budget_matching_threshold": 0.05,
+  "repetitions": 3,
+  "warmups": 1,
+  "seed": null,
+  "output_policy": "refuse_existing",
+  "smoke_run": false
+}

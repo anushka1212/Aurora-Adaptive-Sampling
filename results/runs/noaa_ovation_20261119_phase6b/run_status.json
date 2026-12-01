@@ -1,0 +1,20 @@
+{
+  "status": "partial_interrupted",
+  "reason": "Interrupted during first adaptive budget candidate because stride-10 budget refinement rebuild cost was impractical for this implementation.",
+  "completed_protocol_pairs": 0,
+  "completed_candidate_artifacts": [
+    {
+      "path": "representations/budget_s10_10_uniform.aurora",
+      "bytes": 21886,
+      "sha256": "9de40279094f6253ab9f93eea7845b031a35721ac7585b9887c295db2fd09ce6"
+    },
+    {
+      "path": "representations/canonical_original.aurora",
+      "bytes": 1474552,
+      "sha256": "f11037f009b556fc219e3d95966d25dc6670f2c0c8a0b73d128c37af1e99e775"
+    }
+  ],
+  "input_sha256": "fdad06ad7b8c5de7c9ac3bd1364095a729838d95a9155073196f30457f9c32dd",
+  "selected_time": "2026-11-19T08:06:00Z",
+  "note": "Do not treat this directory as a completed results run; it contains no completed CSV summaries."
+}

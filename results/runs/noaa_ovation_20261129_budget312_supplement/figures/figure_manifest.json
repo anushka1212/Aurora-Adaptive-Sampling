@@ -1,0 +1,25 @@
+{
+  "source_candidates_csv": "results/runs/noaa_ovation_20261129_budget312_supplement/candidates.csv",
+  "source_summaries_csv": "results/runs/noaa_ovation_20261129_budget312_supplement/experiment_results.csv",
+  "figure_files": [
+    "error_vs_samples.html",
+    "storage_vs_error.html",
+    "summary_tables.html",
+    "timing_budget_312_build_linear.html",
+    "timing_budget_312_build_log.html",
+    "timing_budget_312_reconstruction_linear.html",
+    "timing_budget_312_reconstruction_log.html",
+    "timing_budget_312_total_algorithm_linear.html",
+    "timing_budget_312_total_algorithm_log.html",
+    "timing_fixed_error_10_build_linear.html",
+    "timing_fixed_error_10_build_log.html",
+    "timing_fixed_error_10_reconstruction_linear.html",
+    "timing_fixed_error_10_reconstruction_log.html",
+    "timing_fixed_error_10_total_algorithm_linear.html",
+    "timing_fixed_error_10_total_algorithm_log.html"
+  ],
+  "plotly_js_cdn": "https://cdn.plot.ly/plotly-latest.min.js",
+  "plotting_seconds": 0.0026640419964678586,
+  "source_sha256": "fdad06ad7b8c5de7c9ac3bd1364095a729838d95a9155073196f30457f9c32dd",
+  "selected_time": "2026-11-19T08:06:00Z"
+}

@@ -1,0 +1,3 @@
+# pytest runs regressions; Streamlit runs the interactive presentation layer.
+pytest
+streamlit>=1.40,<2

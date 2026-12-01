@@ -1,0 +1,81 @@
+{
+  "budget_matching_threshold": 0.05,
+  "budget_protocol": {
+    "max_depth": 3,
+    "uniform_strides": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  "domain": {
+    "latitude": [
+      -4.0,
+      4.0
+    ],
+    "longitude": [
+      -4.0,
+      4.0
+    ],
+    "longitude_convention": "source longitude convention",
+    "periodic_longitude": false
+  },
+  "fixed_error_protocol": {
+    "adaptive_candidates": [
+      {
+        "max_depth": 0,
+        "tolerance": 0.0
+      },
+      {
+        "max_depth": 3,
+        "tolerance": 0.0
+      },
+      {
+        "max_depth": 3,
+        "tolerance": 0.5
+      }
+    ],
+    "error_target_basis": "deterministic synthetic smoke criteria; not NOAA units",
+    "targets": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "uniform_strides": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  "input": {
+    "path": "data/synthetic/experiment_smoke_9x9.json",
+    "sha256": "0b1be98c99122e6914958a8fc8eb57e1e88158b983e2aafc085db685b5f706c5",
+    "source_kind": "synthetic",
+    "source_url": null
+  },
+  "output_policy": "refuse_existing",
+  "repetitions": 1,
+  "run_name": "synthetic_smoke_small",
+  "seed": null,
+  "selected_time": "2026-01-01T01:00:00Z",
+  "smoke_run": true,
+  "warmups": 0
+}

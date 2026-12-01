@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="900" viewBox="0 0 1180 900" role="img" aria-labelledby="title description">
+<title id="title">Reconstruction error versus Uniform-derived sample budget</title>
+<desc id="description">Three line panels show MAE, MaxError and RMSE for Uniform and Adaptive reconstructions at six saved budgets from 12 to 468 retained sample locations. B=12 is unmatched; all values are source numeric units.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="590" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22px" font-weight="bold" fill="#202124">Reconstruction error versus sample budget</text>
+<text x="590" y="60" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14px" font-weight="normal" fill="#202124">Saved NOAA snapshot runs · error values use the source numeric scale (units undocumented)</text>
+<line x1="395" y1="91" x2="429" y2="91" stroke="#2878b5" stroke-width="3"/>
+<circle cx="412" cy="91" r="5" fill="#2878b5"/>
+<text x="439" y="96" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="15px" font-weight="normal" fill="#202124">Uniform</text>
+<line x1="555" y1="91" x2="589" y2="91" stroke="#d1495b" stroke-width="3"/>
+<circle cx="572" cy="91" r="5" fill="#d1495b"/>
+<text x="599" y="96" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="15px" font-weight="normal" fill="#202124">Adaptive</text>
+<circle cx="760" cy="91" r="5" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="773" y="96" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="13px" font-weight="normal" fill="#202124">open markers: unmatched B=12 pair</text>
+<text x="150" y="152" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17px" font-weight="bold" fill="#202124">MAE</text>
+<line x1="150.0" y1="320.00" x2="1095.0" y2="320.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="325" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">0</text>
+<line x1="150.0" y1="282.50" x2="1095.0" y2="282.50" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="287.5" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">0.4</text>
+<line x1="150.0" y1="245.00" x2="1095.0" y2="245.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="250" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">0.8</text>
+<line x1="150.0" y1="207.50" x2="1095.0" y2="207.50" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="212.5" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">1.2</text>
+<line x1="150.0" y1="170.00" x2="1095.0" y2="170.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="175" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">1.6</text>
+<line x1="150.0" y1="170.0" x2="150.0" y2="320.0" stroke="#4b5563" stroke-width="1.2"/>
+<line x1="150.0" y1="320.0" x2="1095.0" y2="320.0" stroke="#4b5563" stroke-width="1.2"/>
+<path d="M 150.00 182.82 L 328.79 218.24 L 651.94 194.18 L 830.73 193.31 L 990.41 258.49 L 1095.00 258.44" fill="none" stroke="#2878b5" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.00" cy="182.82" r="5.4" fill="white" stroke="#2878b5" stroke-width="2"/>
+<circle cx="328.79" cy="218.24" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="651.94" cy="194.18" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="830.73" cy="193.31" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="990.41" cy="258.49" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="1095.00" cy="258.44" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<path d="M 150.00 192.98 L 328.79 199.38 L 651.94 226.73 L 830.73 255.15 L 990.41 273.86 L 1095.00 276.13" fill="none" stroke="#d1495b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.00" cy="192.98" r="5.4" fill="white" stroke="#d1495b" stroke-width="2"/>
+<circle cx="328.79" cy="199.38" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="651.94" cy="226.73" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="830.73" cy="255.15" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="990.41" cy="273.86" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="1095.00" cy="276.13" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<text x="150" y="389" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17px" font-weight="bold" fill="#202124">MaxError</text>
+<line x1="150.0" y1="557.00" x2="1095.0" y2="557.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="562" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">0</text>
+<line x1="150.0" y1="519.50" x2="1095.0" y2="519.50" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="524.5" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">5</text>
+<line x1="150.0" y1="482.00" x2="1095.0" y2="482.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="487" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">10</text>
+<line x1="150.0" y1="444.50" x2="1095.0" y2="444.50" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="449.5" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">15</text>
+<line x1="150.0" y1="407.00" x2="1095.0" y2="407.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="412" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">20</text>
+<line x1="150.0" y1="407.0" x2="150.0" y2="557.0" stroke="#4b5563" stroke-width="1.2"/>
+<line x1="150.0" y1="557.0" x2="1095.0" y2="557.0" stroke="#4b5563" stroke-width="1.2"/>
+<path d="M 150.00 415.80 L 328.79 414.50 L 651.94 456.75 L 830.73 456.22 L 990.41 475.40 L 1095.00 472.40" fill="none" stroke="#2878b5" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.00" cy="415.80" r="5.4" fill="white" stroke="#2878b5" stroke-width="2"/>
+<circle cx="328.79" cy="414.50" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="651.94" cy="456.75" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="830.73" cy="456.22" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="990.41" cy="475.40" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="1095.00" cy="472.40" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<path d="M 150.00 414.50 L 328.79 437.47 L 651.94 497.00 L 830.73 518.82 L 990.41 536.69 L 1095.00 539.07" fill="none" stroke="#d1495b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.00" cy="414.50" r="5.4" fill="white" stroke="#d1495b" stroke-width="2"/>
+<circle cx="328.79" cy="437.47" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="651.94" cy="497.00" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="830.73" cy="518.82" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="990.41" cy="536.69" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="1095.00" cy="539.07" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<text x="150" y="626" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17px" font-weight="bold" fill="#202124">RMSE</text>
+<line x1="150.0" y1="794.00" x2="1095.0" y2="794.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="799" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">0</text>
+<line x1="150.0" y1="756.50" x2="1095.0" y2="756.50" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="761.5" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">0.75</text>
+<line x1="150.0" y1="719.00" x2="1095.0" y2="719.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="724" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">1.5</text>
+<line x1="150.0" y1="681.50" x2="1095.0" y2="681.50" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="686.5" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">2.25</text>
+<line x1="150.0" y1="644.00" x2="1095.0" y2="644.00" stroke="#d9dee5" stroke-width="1"/>
+<text x="138" y="649" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">3</text>
+<line x1="150.0" y1="644.0" x2="150.0" y2="794.0" stroke="#4b5563" stroke-width="1.2"/>
+<line x1="150.0" y1="794.0" x2="1095.0" y2="794.0" stroke="#4b5563" stroke-width="1.2"/>
+<path d="M 150.00 659.39 L 328.79 661.73 L 651.94 671.72 L 830.73 669.69 L 990.41 728.33 L 1095.00 727.67" fill="none" stroke="#2878b5" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.00" cy="659.39" r="5.4" fill="white" stroke="#2878b5" stroke-width="2"/>
+<circle cx="328.79" cy="661.73" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="651.94" cy="671.72" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="830.73" cy="669.69" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="990.41" cy="728.33" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<circle cx="1095.00" cy="727.67" r="5.4" fill="#2878b5" stroke="#2878b5" stroke-width="2"/>
+<path d="M 150.00 657.87 L 328.79 672.00 L 651.94 709.42 L 830.73 742.54 L 990.41 760.77 L 1095.00 762.63" fill="none" stroke="#d1495b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.00" cy="657.87" r="5.4" fill="white" stroke="#d1495b" stroke-width="2"/>
+<circle cx="328.79" cy="672.00" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="651.94" cy="709.42" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="830.73" cy="742.54" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="990.41" cy="760.77" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<circle cx="1095.00" cy="762.63" r="5.4" fill="#d1495b" stroke="#d1495b" stroke-width="2"/>
+<line x1="150.00" y1="794.0" x2="150.00" y2="799.0" stroke="#4b5563" stroke-width="1"/>
+<text x="150" y="817" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">12</text>
+<line x1="328.79" y1="794.0" x2="328.79" y2="799.0" stroke="#4b5563" stroke-width="1"/>
+<text x="328.794" y="817" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">24</text>
+<line x1="651.94" y1="794.0" x2="651.94" y2="799.0" stroke="#4b5563" stroke-width="1"/>
+<text x="651.939" y="817" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">84</text>
+<line x1="830.73" y1="794.0" x2="830.73" y2="799.0" stroke="#4b5563" stroke-width="1"/>
+<text x="830.734" y="817" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">168</text>
+<line x1="990.41" y1="794.0" x2="990.41" y2="799.0" stroke="#4b5563" stroke-width="1"/>
+<text x="990.412" y="817" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">312</text>
+<line x1="1095.00" y1="794.0" x2="1095.00" y2="799.0" stroke="#4b5563" stroke-width="1"/>
+<text x="1095" y="817" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">468</text>
+<text x="40" y="482" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14px" font-weight="normal" fill="#202124" transform="rotate(-90 40 482)">Error (source numeric values)</text>
+<text x="622.5" y="862" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14px" font-weight="normal" fill="#202124">Uniform-derived sample budget B (logarithmic axis)</text>
+<text x="590" y="889" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12px" font-weight="normal" fill="#202124">Points show measured settings; connecting lines are visual guides. B=12 is unmatched (12 Uniform / 11 Adaptive).</text>
+</svg>

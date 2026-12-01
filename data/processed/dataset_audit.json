@@ -1,0 +1,147 @@
+{
+  "data_origin": "NOAA SWPC supplied raw snapshot (provenance inferred from filename and NOAA endpoint convention; local README says actual NOAA file is to be supplied)",
+  "input": {
+    "path": "data/raw/ovation_aurora_latest.json",
+    "size_bytes": 919391,
+    "sha256": "fdad06ad7b8c5de7c9ac3bd1364095a729838d95a9155073196f30457f9c32dd",
+    "format": "JSON object with GeoJSON-like type MultiPoint",
+    "source_url": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
+    "raw_bytes_modified": false
+  },
+  "schema": {
+    "root_keys": [
+      "Observation Time",
+      "Forecast Time",
+      "Data Format",
+      "coordinates",
+      "type"
+    ],
+    "type": "MultiPoint",
+    "data_format": "[Longitude, Latitude, Aurora]",
+    "coordinate_order": [
+      "longitude",
+      "latitude",
+      "Aurora value"
+    ],
+    "units": null,
+    "variable_name": "Aurora (exact label from Data Format; physical interpretation/units undocumented in this file)"
+  },
+  "counts": {
+    "raw_observation_rows": 65160,
+    "valid_numeric_triples": 65160,
+    "invalid_coordinate_rows": 0,
+    "non_finite_coordinate_or_value_count": 0,
+    "known_missing_marker_count": 0,
+    "exact_duplicate_records": 0,
+    "duplicate_coordinate_rows": 0,
+    "conflicting_duplicate_coordinate_values": 0,
+    "unique_coordinate_pairs": 65160,
+    "axis_product": 65160,
+    "missing_axis_pairs": 0
+  },
+  "axes": {
+    "longitude": {
+      "min": 0,
+      "max": 359,
+      "unique_count": 360,
+      "spacing_degrees": {
+        "min": 1,
+        "max": 1,
+        "counts": {
+          "1": 359
+        }
+      }
+    },
+    "latitude": {
+      "min": -90,
+      "max": 90,
+      "unique_count": 181,
+      "spacing_degrees": {
+        "min": 1,
+        "max": 1,
+        "counts": {
+          "1": 180
+        }
+      }
+    },
+    "longitude_convention": "0 through 359 degrees; modulo-360 eastward convention inferred from range and source format",
+    "equivalent_seam_coordinates_present": false,
+    "full_360_degree_longitude_coverage": true,
+    "polar_rows": {
+      "latitude_minus_90": {
+        "latitude": -90,
+        "record_count": 360,
+        "distinct_value_count": 3,
+        "value_min": 0,
+        "value_max": 2,
+        "value_counts": {
+          "0": 40,
+          "1": 126,
+          "2": 194
+        }
+      },
+      "latitude_plus_90": {
+        "latitude": 90,
+        "record_count": 360,
+        "distinct_value_count": 1,
+        "value_min": 0,
+        "value_max": 0,
+        "value_counts": {
+          "0": 360
+        }
+      }
+    }
+  },
+  "value_summary": {
+    "min": 0,
+    "max": 19,
+    "unique_count": 20,
+    "integer_value_count": 65160,
+    "units": null,
+    "missing_sentinels_observed": []
+  },
+  "timestamps": {
+    "observation_time": "2026-11-19T07:08:00Z",
+    "forecast_valid_time": "2026-11-19T08:06:00Z",
+    "distinct_spatial_slices_in_file": 1,
+    "interpretation": "Observation Time is the model/input observation reference; Forecast Time is the valid time of this one field. The fields are not multiple slices."
+  },
+  "grid": {
+    "classification": "complete regular rectilinear grid in longitude/latitude coordinates",
+    "shape_latitude_by_longitude": [
+      181,
+      360
+    ],
+    "complete": true,
+    "source_row_order": "longitude-major, then latitude ascending (observed initial records hold longitude 0 while latitude increases)",
+    "proposed_canonical_order": "latitude ascending, longitude ascending after reversible mapping 0..359 -> -180..179",
+    "reversible_ordering_check_passed": true
+  },
+  "geographic_decisions": {
+    "normalization_recommended": true,
+    "normalization": "map longitude to [-180,180) for plotting; preserve original 0..359 values and row mapping",
+    "seam_duplicate_policy": "none observed; after normalization -180 is present and +180 absent",
+    "unprojected_lat_lon_baseline": "usable for overview but distorts polar distances/areas; recommend polar projection for interpretation if developed; split/render the periodic seam carefully",
+    "polar_duplicate_geographic_locations": {
+      "present": true,
+      "note": "Each pole has 360 longitude-indexed records for one geographic point. North Pole values are longitude-invariant (all 0); South Pole values vary by longitude (0: 40, 1: 126, 2: 194). Preserve these source values for coordinate-index reconstruction, but do not interpret them as distinct physical locations or silently collapse/average them."
+    }
+  },
+  "missingness": {
+    "policy_recommendation": "treat all present finite integer values as observed; no sentinel or null values found; retain a fixed valid-data mask for evaluation; confirm missing marker policy if later snapshots differ",
+    "missing_count": 0
+  },
+  "consistency_checks": {
+    "row_accounting_passed": true,
+    "unique_pair_count_matches_axis_product": true,
+    "complete_grid_passed": true,
+    "timestamp_separation_passed": true,
+    "proposed_sort_is_permutation": true,
+    "values_preserved_by_row_mapping": true
+  },
+  "audit_commands": [
+    "pwd && rg --files -g AGENTS.md -g STATUS.md -g PROJECT_SPEC.md -g prompts/01_inspect_data.md -g data/raw/** -g docs/**",
+    "cat AGENTS.md && cat STATUS.md && cat PROJECT_SPEC.md && cat prompts/01_inspect_data.md && cat data/raw/README.md && ls -l data/raw",
+    "python3 - << one-off read-only JSON inspection; see docs/DATA_INSPECTION.md for checks and outcomes"
+  ]
+}

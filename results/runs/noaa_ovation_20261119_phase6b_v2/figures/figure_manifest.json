@@ -1,0 +1,14 @@
+{
+  "source_candidates_csv": "results/runs/noaa_ovation_20261119_phase6b_v2/candidates.csv",
+  "source_summaries_csv": "results/runs/noaa_ovation_20261119_phase6b_v2/experiment_results.csv",
+  "figure_files": [
+    "error_vs_samples.html",
+    "storage_vs_error.html",
+    "timings.html",
+    "summary_tables.html"
+  ],
+  "plotly_js_cdn": "https://cdn.plot.ly/plotly-latest.min.js",
+  "plotting_seconds": 0.0005691249971278012,
+  "source_sha256": "fdad06ad7b8c5de7c9ac3bd1364095a729838d95a9155073196f30457f9c32dd",
+  "selected_time": "2026-11-19T08:06:00Z"
+}
