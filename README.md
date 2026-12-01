@@ -1,18 +1,30 @@
 # Aurora sampling: uniform and adaptive representations
 
-This project compares regular uniform spatial sampling with a handwritten, error-driven Quadtree for one supplied auroral field. The research question is: **Can adaptive spatial sampling preserve important auroral features more efficiently than uniform sampling while controlling reconstruction error and storage requirements?**
+**Research question:** Can adaptive spatial sampling preserve important auroral features more efficiently than uniform sampling while controlling reconstruction error and storage requirements?
 
-The answer is conditional on the representation budget and error metric. On the completed snapshot, some adaptive settings reduce error at matched sample counts, while adaptive topology can cost much more storage and construction time. At other settings uniform is better. These are reconstruction results for one field, not forecast-skill measurements.
+The repository includes a five-view app, two sampling and reconstruction methods, fixed-budget and fixed-error experiments, saved run artifacts, a final report, and a deterministic synthetic smoke workflow. The evidence is conditional: adaptive improves several error scores at some matched budgets, but it can require much more storage and build time, and uniform performs better at other settings. These are reconstruction results for one field, not forecast-skill measurements.
 
-## Input and provenance
+## Key results
 
-The selected input is `data/raw/ovation_aurora_latest.json`, supplied as a NOAA Space Weather Prediction Center (SWPC) OVATION snapshot. Its SHA-256 is `fdad06ad7b8c5de7c9ac3bd1364095a729838d95a9155073196f30457f9c32dd` (919,391 bytes). The frozen file reports observation time `2026-11-19T07:08:00Z`, forecast-valid time `2026-11-19T08:06:00Z`, and `Data Format: [Longitude, Latitude, Aurora]`.
+At matched budget B=84, adaptive achieved lower MAE, MaxError, and RMSE than uniform with full reconstruction coverage. The adaptive representation was about 17.4× larger, and its median build took 11.11 seconds versus under 0.001 second for uniform selection. Results vary by budget; this is a measured tradeoff, not evidence that either method is universally better.
 
-It contains one `MultiPoint` field with 65,160 triples on a complete 360 × 181 rectilinear grid: source longitudes 0–359° and latitudes −90–90°, each at 1° spacing. The observed `Aurora` values are integers from 0 to 19. The file documents no unit or precise numeric interpretation, so the project retains the name `Aurora` and calls errors “source numeric values”; it does not silently assign percent, probability, intensity, or energy units. The snapshot has no nulls, nonfinite values, duplicate coordinate pairs, or absent grid pairs. Its source acquisition chain/time is not recorded locally; see [the data audit](docs/DATA_INSPECTION.md).
+Explore the [six-budget error curves](report/figures/fixed_budget_error_curves.svg), the [saved experiment figures](results/runs/noaa_ovation_20261119_phase6b_v2/figures/), or the [final report](report/FINAL_REPORT.md) for full results, methods, and limitations. The image `Results_Adaptive_vs_Uniform_8000 points.png` is an earlier demonstration; its values are not from the completed experiment runs.
 
-The computational view normalizes longitude reversibly to [−180°, 180°). The 360° periodic seam is represented virtually for interpolation and is not an extra observation. The source has longitude-varying values along its South Pole row even though longitude is geographically degenerate there; those values are preserved as supplied. Longitude/latitude plots are unprojected and distort distance and area.
+## Visual overview
 
-NOAA's [Aurora 30-Minute Forecast page](https://www.spaceweather.gov/products/aurora-30-minute-forecast) describes the public forecast product and links to grid data. The [SWPC JSON directory](https://services.swpc.noaa.gov/json/) lists the `ovation_aurora_latest.json` endpoint. Those links establish source context and endpoint naming, not the local file's acquisition chain or units.
+The app compares the original field with uniform and adaptive reconstructions, and exposes the adaptive mesh used to build its reconstruction.
+
+![Streamlit sampling comparison: original field, uniform reconstruction, and adaptive reconstruction](Sample_screenshots/Sampling%20comparision_original_adaptive_uniform.png)
+
+![Adaptive Quadtree mesh in the sampling explorer](Sample_screenshots/Adaptive_sampling.png)
+
+### Quadtree animation
+
+The GIF below illustrates recursive subdivision on the labeled 9 × 9 synthetic fixture. It shows how regions split and how distinct corner supports are retained; it is a demonstration, not a NOAA result.
+
+![Animated synthetic Quadtree subdivision](Sample_screenshots/quadtree_division_synthetic.gif)
+
+Regenerate it with `.venv/bin/python scripts/create_quadtree_gif.py`.
 
 ## Setup and run
 
@@ -25,7 +37,7 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run app.py
 ```
 
-The app includes Overview, Sampling Comparison, Adaptive Sampling Explorer, Error Analysis, and Experimental Results. Select either the supplied NOAA snapshot or the clearly labeled synthetic smoke fixture. Comparison/explorer controls build the requested representation; experiment browsing reads saved artifacts and does not rerun the experiment matrix. Interactive Plotly charts load Plotly.js from its CDN, so browser internet access is needed for charts.
+The app includes **Overview**, **Sampling Comparison**, **Adaptive Sampling Explorer**, **Error Analysis**, and **Experimental Results**. Select either the supplied NOAA snapshot or the clearly labeled synthetic smoke fixture. Comparison/explorer controls build the requested representation; experiment browsing reads saved artifacts and does not rerun the experiment matrix. Interactive Plotly charts load Plotly.js from its CDN, so browser internet access is needed for charts.
 
 ## Reproduction commands
 
@@ -45,7 +57,7 @@ Run the small deterministic **synthetic smoke** workflow in a new output directo
   --out results/runs/synthetic_smoke_NEW_ID
 ```
 
-The experiment runner refuses to overwrite an existing run directory. A completed synthetic smoke run is included at [synthetic_smoke_phase6a_final3](results/runs/synthetic_smoke_phase6a_final3/); it validates the workflow and is not NOAA evidence.
+A completed synthetic smoke run is included at [synthetic_smoke_phase6a_final3](results/runs/synthetic_smoke_phase6a_final3/); it validates the workflow and is not NOAA evidence.
 
 The completed NOAA run is preserved at `results/runs/noaa_ovation_20261119_phase6b_v2/`. Do not rerun it to view or reproduce its tables: use its saved `manifest.json`, `config.json`, CSVs, representations, and figures. A newly authorized full run would use a fresh ID:
 
@@ -84,18 +96,26 @@ Regenerate the report's static error-curve figure from the four runs' saved budg
 
 The Phase 8 original-field export is [here](results/baseline/phase8_validation/original_field.html). Main experiment settings and the interpretation of the saved measurements are in [the final report](report/FINAL_REPORT.md) and [the experiment observations](docs/EXPERIMENT_OBSERVATIONS.md).
 
-## Repository map
+## Input and provenance
 
-- `src/data_loader.py`, `src/grid_processor.py`: preserve source values/provenance and build the canonical coordinate grid.
-- `src/uniform_sampling.py`, `src/interpolation.py`: select retained uniform grid nodes and reconstruct with handwritten bilinear interpolation.
-- `src/quadtree.py`: recursive tolerance refinement, budget-constrained best-first refinement, and reconstruction from retained supports.
-- `src/error_metrics.py`, `src/representation_io.py`: common-mask metrics and decoder-complete representation serialization.
-- `src/experiments.py`, `src/results_figures.py`: reproducible candidate runs and CSV-derived figures.
-- `src/visualization.py`, `ui/`, `app.py`: Plotly figures and five-view Streamlit app.
-- `configs/`: main NOAA experiment configuration and labeled synthetic smoke configuration.
-- `results/runs/`: immutable run configs, manifests, CSVs, saved representations, and figures. The earlier stride-10 budget attempt remains at `results/runs/noaa_ovation_20261119_phase6b/` with an explicit `partial_interrupted` marker.
-- `tests/`: data, numerical, representation, experiment and figure regressions.
-- `docs/METHODOLOGY.md`: detailed experimental definitions and scientific constraints.
+The selected input is `data/raw/ovation_aurora_latest.json`, supplied as a NOAA Space Weather Prediction Center (SWPC) OVATION snapshot. Its SHA-256 is `fdad06ad7b8c5de7c9ac3bd1364095a729838d95a9155073196f30457f9c32dd` (919,391 bytes). The frozen file reports observation time `2026-11-19T07:08:00Z`, forecast-valid time `2026-11-19T08:06:00Z`, and `Data Format: [Longitude, Latitude, Aurora]`.
+
+It contains one `MultiPoint` field with 65,160 triples on a complete 360 × 181 rectilinear grid: source longitudes 0–359° and latitudes −90–90°, each at 1° spacing. The observed `Aurora` values are integers from 0 to 19. The file documents no unit or precise numeric interpretation, so the project retains the name `Aurora` and calls errors “source numeric values”; it does not silently assign percent, probability, intensity, or energy units. The snapshot has no nulls, nonfinite values, duplicate coordinate pairs, or absent grid pairs. Its source acquisition chain/time is not recorded locally; see [the data audit](docs/DATA_INSPECTION.md).
+
+The computational view normalizes longitude reversibly to [−180°, 180°). The 360° periodic seam is represented virtually for interpolation and is not an extra observation. The source has longitude-varying values along its South Pole row even though longitude is geographically degenerate there; those values are preserved as supplied. Longitude/latitude plots are unprojected and distort distance and area.
+
+NOAA's [Aurora 30-Minute Forecast page](https://www.spaceweather.gov/products/aurora-30-minute-forecast) describes the public forecast product and links to grid data. The [SWPC JSON directory](https://services.swpc.noaa.gov/json/) lists the `ovation_aurora_latest.json` endpoint. Those links establish source context and endpoint naming, not the local file's acquisition chain or units.
+
+## Adapting the project to other data
+
+The sampling and reconstruction algorithms are not aurora-specific: they operate on numeric values in a regularly spaced rectilinear grid. With a suitable input adapter, the same approach could be applied to fields such as:
+
+- Weather grids, such as temperature or precipitation
+- Environmental grids, such as air-pollutant concentration
+- Geographic grids, such as elevation or land-surface measurements
+- Other NOAA gridded products, including ocean or atmospheric fields
+
+These are potential applications, not datasets evaluated in this project. The current input loader and experiment configuration are specific to the OVATION JSON schema, so each new source needs an input adapter plus updated variable metadata, provenance, and experiment settings. Irregular or unstructured point data are outside the current grid-processing assumptions and need additional preprocessing or algorithm support.
 
 ## Algorithms and evaluation
 
@@ -117,7 +137,19 @@ Both methods are evaluated on the same finite, valid, unique original grid locat
 
 Representations use the same versioned, uncompressed `ZIP_STORED` JSON container. Actual file size includes container and metadata overhead. The storage ratio is `canonical project archive bytes / method archive bytes`, not raw JSON divided by a binary archive. A ratio below one is possible. Timing separates representation construction, reconstruction, loading/serialization, search, and plotting; run medians use one warmup and three measured rebuild/reconstruction repeats. Timing results can vary by runtime and hardware.
 
+## Repository map
+
+- `src/data_loader.py`, `src/grid_processor.py`: preserve source values/provenance and build the canonical coordinate grid.
+- `src/uniform_sampling.py`, `src/interpolation.py`: select retained uniform grid nodes and reconstruct with handwritten bilinear interpolation.
+- `src/quadtree.py`: recursive tolerance refinement, budget-constrained best-first refinement, and reconstruction from retained supports.
+- `src/error_metrics.py`, `src/representation_io.py`: common-mask metrics and decoder-complete representation serialization.
+- `src/experiments.py`, `src/results_figures.py`: reproducible candidate runs and CSV-derived figures.
+- `src/visualization.py`, `ui/`, `app.py`: Plotly figures and five-view Streamlit app.
+- `configs/`: main NOAA experiment configuration and labeled synthetic smoke configuration.
+- `results/runs/`: immutable run configs, manifests, CSVs, saved representations, and figures. The earlier stride-10 budget attempt remains at `results/runs/noaa_ovation_20261119_phase6b/` with an explicit `partial_interrupted` marker.
+- `tests/`: data, numerical, representation, experiment and figure regressions.
+- `docs/METHODOLOGY.md`: detailed experimental definitions and scientific constraints.
+
 ## Limits
 
 The main result is a case study of one forecast snapshot, not evidence of forecast skill, future-time generalization, or less data acquisition. Native units remain undocumented. Global errors are unweighted grid-point metrics; the feature-band score is supplementary. Longitude/latitude cells are not equal-area; the South Pole row contains source-convention values at one geographic point. Missing values are kept explicit and unsupported predictions count against coverage. Quadtree maximum error is checked on original grid nodes, not every point in the continuous domain; coarse/fine patch edges may be discontinuous. Adaptive topology can use more bytes and much more build time than uniform sampling.
-"# Aurora-Adaptive-Sampling" 
